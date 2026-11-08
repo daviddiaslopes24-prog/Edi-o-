@@ -766,10 +766,42 @@ def sc_flags3(img, dr, t, D, p):
     if p.get("label"): pill(dr, W / 2, CY + 560, p["label"], 48, WHITE, RED, ease(prog(t, times[-1] + 0.4, 0.3)))
     return ev
 
+
+def sc_steps(img, dr, t, D, p):
+    """Escada de juros: degraus 3D descendo (cortes) e parando num patamar, com valor no topo de cada degrau."""
+    vals = p["values"]; n = len(vals); lo = min(vals) - p.get("pad", 1.0); hi = max(vals)
+    x0, x1, yb, yt = 90, W - 90, CY + 330, CY - 330
+    bw = (x1 - x0) / n
+    def Y(v): return yb - (v - lo) / (hi - lo) * (yb - yt)
+    ev = [(0.0, "whoosh", 0.5)]
+    for i, v in enumerate(vals):
+        a = 0.15 + i * p.get("step", 0.35); k = ease(prog(t, a, 0.35))
+        if k <= 0: continue
+        last = i == n - 1
+        col = tuple(p.get("last_color", RED)) if last else (90, 160, 230)
+        top = yb - (yb - Y(v)) * k; xa, xb = x0 + i * bw + 8, x0 + (i + 1) * bw - 8
+        dr.polygon([(xa, top), (xa + 26, top - 22), (xb + 26, top - 22), (xb, top)], fill=rgba(tuple(min(255, c + 50) for c in col), 1))
+        dr.polygon([(xb, top), (xb + 26, top - 22), (xb + 26, yb - 22), (xb, yb)], fill=rgba(tuple(int(c * 0.55) for c in col), 1))
+        dr.rectangle([xa, top, xb, yb], fill=rgba(col, 1))
+        if i in (0, n - 1) or p.get("all_labels"):
+            dr.text(((xa + xb) / 2, top - 60), fmt_br(v, p.get("dec", 2)) + p.get("suffix", "%"), font=F("black", 46 if not last else 58),
+                    fill=rgba(YEL if last else WHITE, k), anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0, 200))
+        ev.append((a, "tick", 0.5))
+    # seta descendo pela escada
+    ka = ease(prog(t, 0.2, n * p.get("step", 0.35)))
+    if ka > 0:
+        pts = [(x0 + (i + 0.5) * bw, Y(v) - 130) for i, v in enumerate(vals)]
+        m = max(2, int(len(pts) * ka + 0.999)); seg = pts[:m]
+        dr.line(seg, fill=rgba(YEL, 0.9), width=10, joint="curve")
+    if p.get("kicker"): pill(dr, W / 2, CY - 500, p["kicker"], 48, WHITE, (20, 20, 20), ease(prog(t, 0, 0.3)))
+    if p.get("label"): put(img, text_layer(p["label"], 60, WHITE, "black", 7), W / 2, CY + 440, back(prog(t, 0.2 + n * p.get("step", 0.35), 0.35)))
+    if p.get("note"): note(dr, p["note"])
+    return ev
+
 SCENES = {k[3:]: v for k, v in globals().items() if k.startswith("sc_")}
 BGS = {"hook": "red", "date": "dark", "candles": "dark", "bignum": "red", "ticker": "dark", "alert": "red",
        "since": "navy", "question": "navy", "switch": "dark", "gauge": "dark", "timer": "navy", "map": "dark", "outro": "red",
-       "versus": "dark", "court": "navy", "stamp": "red", "reaction": "dark", "police": "dark", "glitchword": "red", "flagdays": "navy", "phone": "dark", "donut": "navy", "flags3": "navy"}
+       "versus": "dark", "court": "navy", "stamp": "red", "reaction": "dark", "police": "dark", "glitchword": "red", "flagdays": "navy", "phone": "dark", "donut": "navy", "flags3": "navy", "steps": "navy"}
 
 # ================= LEGENDA (palavra por palavra) =================
 KEYS = {"bolsa", "despenca", "queda", "grave", "circuit", "breaker", "b3", "ibovespa", "seguranca", "suspensas",

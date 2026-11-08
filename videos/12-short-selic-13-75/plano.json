@@ -1,0 +1,17 @@
+[
+{"type": "glitchword", "at": 0, "lines": ["SELIC", "*13,75%*"], "sub": "BC SEGURA OS JUROS", "nocap": true, "glitchy": true},
+{"type": "court", "anchor": "banco central segura", "kicker": "BANCO CENTRAL", "stamp": "MANTIDA", "at_stamp": 0.6, "label": "JUROS PARADOS"},
+{"type": "question", "anchor": "o que isso muda", "label": "E NO SEU BOLSO?"},
+{"type": "switch", "anchor": "a decisao interrompeu", "kicker": "5 CORTES SEGUIDOS", "label": "SEQUÊNCIA INTERROMPIDA", "flip": 2.6},
+{"type": "steps", "anchor": "a taxa havia", "values": [15.0, 14.75, 14.5, 14.25, 14.0, 13.75], "step": 0.55, "kicker": "SELIC DESDE MARÇO", "label": "DE 15% PARA 13,75%", "note": "Degraus ilustrativos"},
+{"type": "bignum", "anchor": "13 75 ao ano", "from": 15, "to": 13.75, "dec": 2, "suffix": "%", "dur": 1.0, "kicker": "SELIC HOJE", "label": "AO ANO", "arrow": "down", "size": 260},
+{"type": "alert", "anchor": "mas por que", "l1": "POR QUE", "l2": "PAROU?", "sub": "O MOTIVO DO BC"},
+{"type": "reaction", "anchor": "o principal motivo", "items": [["glyph:▲", "INFLAÇÃO"], ["glyph:⚠", "INCERTEZAS"]], "times": [0.3, 3.4]},
+{"type": "map", "anchor": "alem disso", "iso": "BRA", "view": [-80.0, 75.0, -45.0, 45.0], "size": 1040, "pin": [56.4, 26.4], "pin_label": "ORIENTE MÉDIO", "label": "CENÁRIO INTERNACIONAL", "ships": [[[56.4, 26.4], [60.0, 20.0], [55.0, 5.0], [45.0, -15.0], [25.0, -38.0], [5.0, -30.0], [-20.0, -20.0], [-41.0, -22.5]]], "labels": [[-52.0, -8.0, "BRASIL"], [20.0, 5.0, "ÁFRICA"]]},
+{"type": "map", "anchor": "com conflitos", "iso": "IRN", "view": [44.0, 66.0, 16.0, 33.0], "size": 1040, "pin": [56.4, 26.5], "pin_label": "HORMUZ", "label": "TENSÃO NO GOLFO", "strikes": [[[50.0, 22.0], [53.0, 29.0], 0.2], [[60.5, 22.5], [57.0, 27.5], 0.7]], "ships": [[[48.5, 29.3], [51.5, 27.4], [54.8, 26.1], [56.4, 26.4], [57.5, 25.0], [60.0, 23.0], [65.5, 20.0]]], "bg": "navy"},
+{"type": "candles", "anchor": "pressionando", "up": true, "title": "PETRÓLEO", "label": "PREÇO PRESSIONADO"},
+{"type": "donut", "anchor": "a taxa media", "pct": 62.4, "unit": "AO ANO", "kicker": "JUROS DO CRÉDITO PESSOAL", "label": "CRÉDITO LIVRE · SETEMBRO", "dur": 4.8, "color": [244, 196, 48]},
+{"type": "glitchword", "anchor": "com a selic", "lines": ["CORTAR", "*OU MANTER?*"], "glitchy": true},
+{"type": "versus", "anchor": "cortar os juros", "left": {"name": "CORTAR", "role": "CRÉDITO MAIS BARATO", "color": [46, 160, 90]}, "right": {"name": "MANTER", "role": "CONTROLAR INFLAÇÃO", "color": [200, 45, 60]}, "right_at": 1.8, "vs_at": 2.3, "kicker": "COMENTA AÍ"},
+{"type": "outro", "at": "end", "label": "Economia explicada sem enrolação", "nocap": true}
+]
